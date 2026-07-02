@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tweety — Pizzas, Burgers & Spécialités</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFD54A;
+  --yellow-deep:#F5B700;
+  --charcoal:#221B10;
+  --charcoal-2:#2E2414;
+  --cream:#FFFBF0;
+  --orange:#FF7A3D;
+  --red:#E8483A;
+  --white:#FFFFFF;
+  --ink:#2A2214;
+  --font-display:'Baloo 2', sans-serif;
+  --font-body:'Plus Jakarta Sans', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+img,svg{display:block;max-width:100%;}
+img{width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:18px 0;
+  transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+}
+header.scrolled{
+  background:rgba(34,27,16,0.92);
+  backdrop-filter:blur(10px);
+  padding:10px 0;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--charcoal);}
+header.scrolled .logo{color:var(--yellow);}
+.logo svg{width:36px;height:36px;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{
+  font-weight:600;font-size:15px;color:var(--charcoal);position:relative;padding:4px 0;
+}
+header.scrolled .nav-links a{color:var(--cream);}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:0;height:3px;background:var(--orange);border-radius:3px;transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  padding:12px 26px;border-radius:100px;
+  background:var(--red);color:var(--white);
+  box-shadow:0 8px 20px rgba(232,72,58,.35);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 26px rgba(232,72,58,.45);}
+.btn.secondary{background:var(--charcoal);color:var(--yellow);box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.nav-cta{display:flex;align-items:center;gap:16px;}
+.burger{display:none;flex-direction:column;gap:5px;width:30px;}
+.burger span{height:3px;background:var(--charcoal);border-radius:3px;transition:.3s;}
+header.scrolled .burger span{background:var(--yellow);}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding-top:80px;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255,213,74,.55), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(34,27,16,.75), transparent 55%),
+    linear-gradient(180deg, rgba(34,27,16,.55) 0%, rgba(34,27,16,.78) 100%);
+}
+.hero-content{position:relative;z-index:3;text-align:center;max-width:780px;padding:0 24px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);
+  padding:8px 18px;border-radius:100px;font-weight:700;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px;color:var(--cream);
+}
+.hero-title{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(64px, 12vw, 130px);line-height:.9;color:var(--yellow);
+  margin-bottom:22px;
+}
+.hero-swoop{width:220px;margin:0 auto 26px;}
+.hero-sub{
+  font-size:clamp(17px,2.4vw,22px);font-weight:600;color:var(--cream);
+  opacity:.92;margin-bottom:40px;line-height:1.5;
+}
+.hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+.scroll-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--cream);
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;
+  animation:bob 2.2s ease-in-out infinite;
+}
+.scroll-chevron{width:14px;height:14px;border-right:2px solid var(--cream);border-bottom:2px solid var(--cream);transform:rotate(45deg);}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+.wave-divider{display:block;width:100%;line-height:0;position:relative;z-index:2;}
+.wave-divider svg{width:100%;height:auto;display:block;}
+
+/* ---------- SECTION HEADERS ---------- */
+.section{padding:120px 0;}
+.section-tight{padding:90px 0;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:26px;height:3px;background:var(--orange);border-radius:3px;}
+.section-title{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(34px,5vw,54px);
+  color:var(--charcoal);margin-bottom:18px;line-height:1.05;
+}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;}
+.about-text p{font-size:16.5px;line-height:1.8;color:#4A4030;margin-bottom:18px;}
+.about-points{display:flex;flex-direction:column;gap:0;margin-top:28px;border-top:1px solid rgba(42,34,20,.12);}
+.about-point{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(42,34,20,.12);}
+.point-num{font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--orange);flex-shrink:0;width:24px;}
+.about-point strong{display:block;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--charcoal);}
+.about-point span{font-size:14.5px;color:#6B5F49;}
+
+.carousel{
+  position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;
+  box-shadow:0 30px 60px rgba(34,27,16,.2);
+}
+.carousel-slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1s ease;
+}
+.carousel-slide.active{opacity:1;}
+.carousel-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg, rgba(34,27,16,.55) 0%, transparent 45%);}
+.carousel-caption{position:absolute;bottom:22px;left:24px;right:24px;z-index:2;color:var(--white);font-family:var(--font-display);font-weight:700;font-size:17px;}
+.carousel-dots{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5;display:none;}
+
+/* ---------- RESTAURANT PHOTO ---------- */
+.photo-section{background:var(--white);}
+.photo-frame{
+  border-radius:32px;background:var(--white);border:1.5px solid rgba(42,34,20,.1);
+  aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(34,27,16,.08);
+}
+.photo-frame.placeholder{
+  flex-direction:column;gap:10px;color:#B3A88C;
+  background:repeating-linear-gradient(45deg, #FFFDF7, #FFFDF7 14px, #FCF7EA 14px, #FCF7EA 28px);
+}
+.photo-frame.placeholder strong{font-family:var(--font-display);font-size:18px;color:#8A7F65;}
+.photo-frame.placeholder span{font-size:13.5px;max-width:360px;text-align:center;}
+
+/* ---------- MENU ---------- */
+.menu-section{background:var(--charcoal);position:relative;overflow:hidden;}
+.menu-section .eyebrow{color:var(--yellow);}
+.menu-section .eyebrow::before{background:var(--yellow);}
+.menu-section .section-title{color:var(--cream);}
+.menu-intro{color:#C9BFA8;max-width:520px;font-size:16px;line-height:1.7;margin-bottom:50px;}
+
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
+.tab{
+  padding:13px 22px;border-radius:100px;background:var(--charcoal-2);
+  color:#D9CFB8;font-weight:700;font-size:14.5px;
+  border:1.5px solid rgba(255,213,74,.15);
+  transition:all .3s ease;
+}
+.tab:hover{border-color:rgba(255,213,74,.5);color:var(--yellow);}
+.tab.active{background:var(--yellow);color:var(--charcoal);border-color:var(--yellow);box-shadow:0 10px 24px rgba(255,213,74,.25);}
+
+.menu-panel{display:none;}
+.menu-panel.active{display:block;animation:slideIn .5s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px);}to{opacity:1;transform:translateX(0);}}
+.menu-note{color:var(--yellow);font-size:13.5px;font-weight:600;margin-bottom:24px;opacity:.85;}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.menu-card{
+  display:flex;gap:16px;align-items:center;
+  background:var(--charcoal-2);border-radius:20px;padding:14px;
+  border:1.5px solid rgba(255,255,255,.05);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.menu-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 34px rgba(0,0,0,.35);
+  border-color:rgba(255,213,74,.4);
+}
+.menu-thumb{
+  width:64px;height:64px;border-radius:14px;flex-shrink:0;overflow:hidden;
+}
+.menu-card-body{flex:1;}
+.menu-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;}
+.menu-card-top h4{font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--cream);}
+.menu-price{font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--yellow);white-space:nowrap;}
+.menu-card-body p{font-size:13.5px;color:#B8AC90;line-height:1.5;}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:120px;gap:14px;
+}
+.g-item{
+  border-radius:20px;overflow:hidden;position:relative;cursor:pointer;
+}
+.g-item img{transition:transform .6s ease;}
+.g-item:hover img{transform:scale(1.1);}
+.g-item::after{
+  content:attr(data-label);position:absolute;bottom:0;left:0;right:0;
+  padding:14px 16px 12px;font-family:var(--font-display);font-weight:700;font-size:14px;
+  color:var(--white);background:linear-gradient(0deg, rgba(0,0,0,.65), transparent);
+  opacity:0;transition:opacity .35s ease;
+}
+.g-item:hover::after{opacity:1;}
+.g1{grid-column:span 2;grid-row:span 2;}
+.g2{grid-row:span 1;}
+.g3{grid-row:span 2;}
+.g4{grid-row:span 1;}
+.g5{grid-column:span 2;grid-row:span 1;}
+.g6{grid-row:span 1;}
+.g7{grid-row:span 2;}
+.g8{grid-column:span 2;grid-row:span 1;}
+
+/* ---------- LOCATION ---------- */
+.location-wrap{
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:0;
+  border-radius:32px;overflow:hidden;box-shadow:0 30px 60px rgba(34,27,16,.15);
+}
+.location-info{
+  background:var(--yellow);padding:56px 46px;display:flex;flex-direction:column;justify-content:center;gap:22px;
+}
+.location-info h3{font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--charcoal);}
+.loc-row{border-top:1px solid rgba(42,34,20,.15);padding-top:14px;}
+.loc-row strong{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6B5A1E;margin-bottom:4px;}
+.loc-row span{font-size:15px;color:var(--charcoal);font-weight:600;}
+.map-frame{position:relative;min-height:420px;}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--charcoal);color:#C9BFA8;padding:70px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+.footer-logo{font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--yellow);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.footer-logo svg{width:30px;height:30px;}
+.footer-grid p{font-size:14px;line-height:1.7;max-width:280px;}
+.footer-col h5{font-family:var(--font-display);font-weight:700;color:var(--cream);font-size:15px;margin-bottom:16px;}
+.footer-col a, .footer-col span{display:block;font-size:14px;margin-bottom:10px;color:#B8AC90;transition:color .25s ease;}
+.footer-col a:hover{color:var(--yellow);}
+.social-row{display:flex;gap:10px;margin-top:6px;}
+.social-row a{
+  padding:8px 16px;border-radius:100px;background:var(--charcoal-2);
+  font-size:13px;font-weight:600;
+  transition:background .25s ease, color .25s ease;
+}
+.social-row a:hover{background:var(--yellow);color:var(--charcoal);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:24px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#8A7F65;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:340px;
+    background:var(--charcoal);flex-direction:column;justify-content:center;gap:30px;
+    transform:translateX(100%);transition:transform .4s ease;padding:40px;}
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--cream);font-size:18px;}
+  .burger{display:flex;}
+  .nav-cta .btn.secondary{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .carousel{aspect-ratio:16/10;}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px;}
+  .location-wrap{grid-template-columns:1fr;}
+  .map-frame{min-height:320px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:520px){
+  .hero-title{font-size:15vw;}
+  .footer-grid{grid-template-columns:1fr;}
+  .tabs{gap:8px;}
+  .tab{padding:10px 16px;font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#hero" class="logo">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.15"/>
+        <path d="M24 8c-5 0-8 4-8 9 0 3 1.5 5 1.5 5s-5 1-7 6c4-1 6 0 6 0s-3 3-2 8c2-3 5-4 5-4s0 4 4 6c-1-3 0-6 0-6s3 2 6 0c-2-1-3-4-3-4s3 1 6-1c-3-1-4-4-4-4s5-2 6-8c-3 2-6 1-6 1s3-3 1-8c-1 3-4 4-4 4S29 8 24 8Z" fill="currentColor"/>
+        <circle cx="21" cy="20" r="1.6" fill="var(--charcoal)"/>
+      </svg>
+      Tweety
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero">Accueil</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">À propos</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#location">Localisation</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#menu" class="btn secondary">Voir le Menu</a>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Fast-food premium à la tunisienne</span>
+    <h1 class="hero-title">Tweety</h1>
+    <svg class="hero-swoop" viewBox="0 0 220 40" fill="none">
+      <path d="M4 24C40 4 80 4 110 20C140 36 180 36 216 16" stroke="var(--yellow)" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-sub">Les meilleures pizzas, burgers et spécialités de votre ville.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn">Voir le Menu</a>
+      <a href="#location" class="btn secondary">Commander</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Découvrir<span class="scroll-chevron"></span></div>
+
+  <div class="tweety">
+    <img src="https://i.ibb.co/hR8VVzFC/Tweety-removebg-preview.png" width="50px" height="100px"  alt="Wave Divider">
+    
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">Notre histoire</span>
+      <h2 class="section-title">À propos de Tweety</h2>
+      <p>Chez Tweety, tout commence par des ingrédients frais choisis chaque matin et des recettes maison transmises avec soin. Notre cuisine ouverte mêle pâte à pizza pétrie sur place, viandes grillées minute et sauces préparées maison, pour un fast-food qui a le goût du fait-maison.</p>
+      <p>Situé au cœur de la ville, notre restaurant est pensé comme un lieu de rassemblement familial : convivial le midi, animé le soir, toujours accueillant. Pizzas napolitaines, burgers généreux et incontournables tunisiens se retrouvent sur une même carte, pour que chacun y trouve son bonheur.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <span class="point-num">01</span>
+          <div><strong>Ingrédients frais</strong><span>Sélectionnés chaque jour auprès de producteurs locaux</span></div>
+        </div>
+        <div class="about-point">
+          <span class="point-num">02</span>
+          <div><strong>Recettes maison</strong><span>Pâtes, sauces et pains préparés sur place</span></div>
+        </div>
+        <div class="about-point">
+          <span class="point-num">03</span>
+          <div><strong>Esprit familial</strong><span>Un cadre chaleureux pensé pour tous les âges</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel reveal" id="carousel">
+      <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1760169799369-2b8574466735?auto=format&fit=crop&w=1200&q=80" alt="En cuisine chez Tweety"><span class="carousel-caption">Préparé minute, en cuisine ouverte</span></div>
+      <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1667329829058-ac191ba4a905?auto=format&fit=crop&w=1200&q=80" alt="Burger fait maison"><span class="carousel-caption">Burgers généreux, sauce maison</span></div>
+      <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1560434019-4558f9a9e2a1?auto=format&fit=crop&w=1200&q=80" alt="Pâtes fraîches"><span class="carousel-caption">Pâtes et recettes traditionnelles</span></div>
+      <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1753351055582-67172f8c4d27?auto=format&fit=crop&w=1200&q=80" alt="Ambiance conviviale"><span class="carousel-caption">Un lieu de partage en famille</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESTAURANT PHOTO ============ -->
+<section class="section section-tight photo-section">
+  <div class="container">
+    <span class="eyebrow reveal">Chez nous</span>
+    <h2 class="section-title reveal">Notre restaurant</h2>
+    <div class="photo-frame placeholder reveal" style="margin-top:30px;">
+     <img src="https://i.pinimg.com/1200x/df/ff/50/dfff5030d6e9982d5ed7c6e67ca339c2.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu-section section" id="menu">
+  <div class="container">
+    <span class="eyebrow reveal">La carte</span>
+    <h2 class="section-title reveal">Notre Menu</h2>
+    <p class="menu-intro reveal">Des pizzas généreuses aux classiques tunisiens, en passant par nos burgers signature — chaque plat est préparé à la commande.</p>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab active" data-tab="pizza">Pizza</button>
+      <button class="tab" data-tab="salades">Salades</button>
+      <button class="tab" data-tab="plats">Plats</button>
+      <button class="tab" data-tab="burgers">Burgers</button>
+      <button class="tab" data-tab="pates">Pâtes</button>
+      <button class="tab" data-tab="tunisienne">Cuisine Tunisienne</button>
+      <button class="tab" data-tab="sandwichs">Sandwichs</button>
+      <button class="tab" data-tab="boissons">Boissons</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="pizza"><div class="menu-grid" id="pizza-grid"></div></div>
+    <div class="menu-panel" data-panel="salades"><div class="menu-grid" id="salades-grid"></div></div>
+    <div class="menu-panel" data-panel="plats">
+      <p class="menu-note">Tous nos plats sont servis avec pâtes, salade et frites.</p>
+      <div class="menu-grid" id="plats-grid"></div>
+    </div>
+    <div class="menu-panel" data-panel="burgers"><div class="menu-grid" id="burgers-grid"></div></div>
+    <div class="menu-panel" data-panel="pates"><div class="menu-grid" id="pates-grid"></div></div>
+    <div class="menu-panel" data-panel="tunisienne"><div class="menu-grid" id="tunisienne-grid"></div></div>
+    <div class="menu-panel" data-panel="sandwichs"><div class="menu-grid" id="sandwichs-grid"></div></div>
+    <div class="menu-panel" data-panel="boissons"><div class="menu-grid" id="boissons-grid"></div></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <span class="eyebrow reveal">En images</span>
+    <h2 class="section-title reveal">Galerie</h2>
+    <div class="gallery-grid reveal" style="margin-top:40px;">
+      <div class="g-item g1" data-label="Pizza maison"><img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=1000&q=80" alt="Pizza maison"></div>
+      <div class="g-item g2" data-label="Burgers généreux"><img src="https://images.unsplash.com/photo-1667329829058-ac191ba4a905?auto=format&fit=crop&w=700&q=80" alt="Burger"></div>
+      <div class="g-item g3" data-label="En cuisine"><img src="https://images.unsplash.com/photo-1760169799369-2b8574466735?auto=format&fit=crop&w=700&q=80" alt="En cuisine"></div>
+      <div class="g-item g4" data-label="Sandwichs frais"><img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80" alt="Sandwich"></div>
+      <div class="g-item g5" data-label="Cuisine tunisienne"><img src="https://images.unsplash.com/photo-1762631934518-f75e233413ca?auto=format&fit=crop&w=1000&q=80" alt="Cuisine tunisienne"></div>
+      <div class="g-item g6" data-label="Pâtes du chef"><img src="https://images.unsplash.com/photo-1560434019-4558f9a9e2a1?auto=format&fit=crop&w=700&q=80" alt="Pâtes"></div>
+      <div class="g-item g7" data-label="Clients ravis"><img src="https://images.unsplash.com/photo-1753351055582-67172f8c4d27?auto=format&fit=crop&w=700&q=80" alt="Clients"></div>
+      <div class="g-item g8" data-label="Nos boissons"><img src="https://images.unsplash.com/photo-1574706226623-e5cc0da928c6?auto=format&fit=crop&w=1000&q=80" alt="Boissons"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="section" id="location">
+  <div class="container">
+    <span class="eyebrow reveal">Nous trouver</span>
+    <h2 class="section-title reveal">Localisation</h2>
+    <div class="location-wrap reveal" style="margin-top:40px;">
+      <div class="location-info">
+        <h3>Venez nous rendre visite</h3>
+        <div class="loc-row"><strong>Adresse</strong><span>Resto Tweety, Tunis, Tunisie</span></div>
+        <div class="loc-row"><strong>Horaires</strong><span>Tous les jours · 11h00 – 00h00</span></div>
+        <div class="loc-row"><strong>Téléphone</strong><span>+216 XX XXX XXX</span></div>
+        <a href="https://www.google.com/maps?q=Resto+Tweety" target="_blank" rel="noopener" class="btn" style="margin-top:10px;width:fit-content;">Ouvrir dans Google Maps</a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3211.3426828906445!2d10.607647199999999!3d36.4009035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd61f0ab5c0937%3A0x31dc0811d55d16a9!2sResto%20Tweety!5e0!3m2!1sen!2stn!4v1783029467134!5m2!1sen!2stn" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Localisation Resto Tweety"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.15"/><path d="M24 8c-5 0-8 4-8 9 0 3 1.5 5 1.5 5s-5 1-7 6c4-1 6 0 6 0s-3 3-2 8c2-3 5-4 5-4s0 4 4 6c-1-3 0-6 0-6s3 2 6 0c-2-1-3-4-3-4s3 1 6-1c-3-1-4-4-4-4s5-2 6-8c-3 2-6 1-6 1s3-3 1-8c-1 3-4 4-4 4S29 8 24 8Z" fill="currentColor"/></svg>
+          Tweety
+        </div>
+        <p>Pizzas, burgers et spécialités tunisiennes préparées avec des ingrédients frais, dans une ambiance conviviale et colorée.</p>
+        <div class="social-row">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Horaires</h5>
+        <span>Lun – Dim</span>
+        <span>11h00 – 00h00</span>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <span>Tunis, Tunisie</span>
+        <span>+216 XX XXX XXX</span>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#location">Localisation</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tweety Restaurant. Tous droits réservés.</span>
+      <span>Fait en Tunisie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+const burgerBtn = document.getElementById('burgerBtn');
+const navLinks = document.getElementById('navLinks');
+burgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+const slides = document.querySelectorAll('.carousel-slide');
+let slideIdx = 0;
+setInterval(() => {
+  slides[slideIdx].classList.remove('active');
+  slideIdx = (slideIdx + 1) % slides.length;
+  slides[slideIdx].classList.add('active');
+}, 4200);
+
+const menuData = {
+  pizza: {
+    items: [
+      ['Pizza Pepperoni','19 TND','Sauce tomate, mozzarella, pepperoni épicé, origan'],
+      ['Pizza 4 Fromages','25 TND','Mozzarella, gorgonzola, emmental, parmesan'],
+      ['Pizza Poulet','20 TND','Poulet grillé, poivrons, oignons, mozzarella'],
+      ['Pizza Margherita','15 TND','Sauce tomate, mozzarella, basilic frais'],
+      ['Pizza Fruits de Mer','28 TND','Crevettes, calamars, moules, sauce tomate'],
+      ['Pizza Végétarienne','16 TND','Poivrons, champignons, olives, oignons, mozzarella'],
+      ['Pizza Au Thon','18 TND','Thon, câpres, olives, oignons rouges'],
+      ['Pizza Mare e Monti','25 TND','Fruits de mer, champignons, mozzarella'],
+      ['Pizza Regina','18 TND','Jambon, champignons, mozzarella, olives'],
+    ]
+  },
+  salades: {
+    items: [
+      ['Salade César','14 TND','Poulet grillé, laitue romaine, parmesan, croûtons, sauce César'],
+      ['Salade Tunisienne','12 TND','Tomates, poivrons grillés, thon, œuf, olives, harissa'],
+    ]
+  },
+  plats: {
+    items: [
+      ['Escalope Sauce Chevrette & Parmesan','26 TND','Escalope de poulet, sauce crevettes et parmesan'],
+      ['Crevettes Grillées','30 TND','Crevettes grillées, beurre à l’ail, citron'],
+      ['Escalope Grillée','22 TND','Escalope de poulet grillée aux herbes'],
+      ['Cuisse de Poulet Grillée','20 TND','Cuisse de poulet marinée, grillée'],
+      ['Escalope Panée','22 TND','Escalope panée, croustillante'],
+      ['Cordon Bleu','24 TND','Escalope farcie jambon et fromage, panée'],
+    ]
+  },
+  burgers: {
+    items: [
+      ['Big Chicken Burger Fromage','18 TND','Poulet croustillant, cheddar, salade, tomate, sauce maison'],
+      ['Cheese Burger','14 TND','Steak haché, cheddar, cornichons, sauce burger'],
+      ['Big Cheese Burger','19 TND','Double steak, double cheddar, oignons caramélisés'],
+      ['Chicken Burger Fromage','16 TND','Poulet grillé, fromage, salade, tomate'],
+    ]
+  },
+  pates: {
+    items: [
+      ['Riz aux Fruits de Mer','24 TND','Riz safrané, crevettes, calamars, moules'],
+      ['Spaghetti Fruits de Mer','26 TND','Spaghetti, fruits de mer, sauce tomate épicée'],
+      ['Spaghetti Carbonara','18 TND','Crème, lardons, parmesan, œuf'],
+      ['Penne 4 Fromages','19 TND','Penne, sauce onctueuse aux quatre fromages'],
+      ['Spaghetti Puttanesca','17 TND','Tomate, olives, câpres, anchois, piment'],
+    ]
+  },
+  tunisienne: {
+    items: [
+      ['Mloukhiya','18 TND','Viande, sauce mloukhiya traditionnelle, pain tunisien'],
+      ['Couscous','20 TND','Semoule, légumes de saison, viande au choix'],
+    ]
+  },
+  sandwichs: {
+    items: [
+      ['Sandwich Cordon Bleu','12 TND','Cordon bleu, salade, sauce maison'],
+      ['Sandwich Escalope Panée Fromage','11 TND','Escalope panée, fromage fondu'],
+      ['Sandwich Escalope Fromage','11 TND','Escalope grillée, fromage'],
+      ['Sandwich Jambon Fromage','9 TND','Jambon, fromage, crudités'],
+      ['Sandwich Tweety','13 TND','La spécialité maison, sauce secrète'],
+      ['Sandwich Thon Fromage','9 TND','Thon, fromage, olives, câpres'],
+      ['Sandwich Viande Hachée','10 TND','Viande hachée épicée, oignons, harissa'],
+    ]
+  },
+  boissons: {
+    items: [
+      ['Coca-Cola','4 TND','33cl'],
+      ['Fanta Orange','4 TND','33cl'],
+      ['Boga Cidre','5 TND','33cl'],
+      ['Boga Lim','4 TND','33cl'],
+      ['Eau Minérale','3 TND','50cl'],
+    ]
+  },
+};
+
+Object.keys(menuData).forEach(key => {
+  const grid = document.getElementById(key + '-grid');
+  if (!grid) return;
+  const { items } = menuData[key];
+  grid.innerHTML = items.map(([name, price, desc]) => `
+    <div class="menu-card">
+      <div class="menu-card-body">
+        <div class="menu-card-top"><h4>${name}</h4><span class="menu-price">${price}</span></div>
+        <p>${desc}</p>
+      </div>
+    </div>
+  `).join('');
+});
+
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.menu-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.menu-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
